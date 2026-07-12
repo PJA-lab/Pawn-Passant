@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    env_file:
+      - .env.example
+    command: uvicorn pawn_passant.api.main:app --host 0.0.0.0 --port 8000
